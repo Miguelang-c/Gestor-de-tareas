@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Tareas</title>
+    <!-- 
+        Enlace al archivo CSS que contiene todos los estilos de la aplicación.
+        Se utiliza url_for() de Flask para generar la URL correcta al archivo estático.
+    -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- 
+        Contenedor principal de la aplicación que envuelve todo el contenido.
+        Proporciona estructura y centrado del contenido en la página.
+    -->
+    <div class="container">
+        <!-- 
+            Encabezado de la aplicación que contiene el título principal y descripción.
+            Establece la identidad visual y propósito de la aplicación.
+        -->
+        <div class="header">
+            <h1>Gestor de Tareas</h1>
+            <p>Organiza tu día de manera eficiente</p>
+        </div>
+        
+        <!-- 
+            Contenido principal de la aplicación que incluye el formulario de entrada
+            y la lista de tareas. Esta es la sección funcional de la app.
+        -->
+        <div class="content">
+            <!-- 
+                Formulario para agregar nuevas tareas.
+                - action="/agregar": Envía los datos a la ruta POST /agregar
+                - method="post": Utiliza método HTTP POST para enviar datos
+                - El input tiene validación required para evitar tareas vacías
+            -->
+            <form class="task-form" action="/agregar" method="post">
+                <input type="text" name="texto_tarea" class="task-input" placeholder="¿Qué necesitas hacer hoy?" required>
+                <button type="submit" class="add-btn">Agregar Tarea</button>
+            </form>
+            
+            <!-- 
+                Sección condicional que muestra la lista de tareas o un estado vacío.
+                Solo se ejecuta si existen tareas en la variable 'tareas' pasada desde Flask.
+            -->
+            {% if tareas %}
+                <!-- 
+                    Lista desordenada que contiene todas las tareas.
+                    Cada tarea se renderiza como un elemento de lista individual.
+                -->
+                <ul class="task-list">
+                    <!-- 
+                        Bucle Jinja2 que itera sobre cada tarea en la lista.
+                        Para cada tarea se crea un <li> con clases CSS condicionales.
+                    -->
+                    {% for tarea in tareas %}
+                    <!-- 
+                        Elemento de lista individual para cada tarea.
+                        - Se aplica clase 'completed' si la tarea está hecha (tarea['hecho'] == True)
+                        - El texto de la tarea se muestra en un span
+                        - El botón "Completar" solo aparece para tareas no completadas
+                    -->
+                    <li class="task-item {% if tarea['hecho'] %}completed{% endif %}">
+                        <!-- 
+                            Texto descriptivo de la tarea.
+                            Se extrae del diccionario de la tarea usando tarea['texto']
+                        -->
+                        <span class="task-text">{{ tarea['texto'] }}</span>
+                        <!-- 
+                            Botón condicional para marcar tareas como completadas.
+                            Solo se muestra si la tarea no está completada (not tarea['hecho']).
+                            El enlace incluye el ID único de la tarea para identificarla.
+                        -->
+                        {% if not tarea['hecho'] %}
+                            <a href="/completar/{{ tarea['id'] }}" class="complete-btn">Completar</a>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <!-- 
+                    Estado vacío que se muestra cuando no hay tareas.
+                    Proporciona orientación al usuario sobre cómo comenzar a usar la aplicación.
+                    Solo se muestra si la lista de tareas está vacía.
+                -->
+                <div class="empty-state">
+                    <h3>¡No hay tareas pendientes!</h3>
+                    <p>Agrega tu primera tarea para comenzar a organizarte</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

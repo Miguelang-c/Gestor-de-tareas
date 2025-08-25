@@ -1,0 +1,408 @@
+/* 
+    ========================================
+    GESTOR DE TAREAS - ARCHIVO DE ESTILOS
+    ========================================
+    
+    Este archivo contiene todos los estilos CSS para la aplicación Gestor de Tareas.
+    Incluye diseño responsive, animaciones, gradientes y una interfaz moderna.
+    
+    Estructura del archivo:
+    1. Reset CSS y estilos base
+    2. Layout principal y contenedor
+    3. Encabezado con gradiente
+    4. Formulario de entrada de tareas
+    5. Lista de tareas y elementos individuales
+    6. Estados de tareas (completadas/incompletas)
+    7. Botones y elementos interactivos
+    8. Estado vacío cuando no hay tareas
+    9. Media queries para diseño responsive
+    
+    Autor: Sistema de Gestión de Tareas
+    Versión: 1.0
+*/
+
+/* 
+    RESET CSS Y ESTILOS BASE
+    =========================
+    Elimina márgenes y padding por defecto del navegador
+    y establece box-sizing border-box para mejor control del layout
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 
+    ESTILOS DEL CUERPO DE LA PÁGINA
+    ================================
+    - Fuente del sistema para mejor legibilidad
+    - Fondo con gradiente degradado de azul a púrpura
+    - Altura mínima del viewport para cubrir toda la pantalla
+    - Padding general para evitar que el contenido toque los bordes
+*/
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* 
+    CONTENEDOR PRINCIPAL
+    ====================
+    - Ancho máximo de 600px para mejor legibilidad
+    - Centrado horizontal con margin auto
+    - Fondo blanco con bordes redondeados
+    - Sombra sutil para efecto de elevación
+    - Overflow hidden para mantener los bordes redondeados
+*/
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* 
+    ENCABEZADO DE LA APLICACIÓN
+    ===========================
+    - Mismo gradiente que el fondo del body para continuidad visual
+    - Texto centrado con padding generoso
+    - Colores de texto en blanco para contraste
+*/
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+/* 
+    TÍTULO PRINCIPAL DEL ENCABEZADO
+    ===============================
+    - Tamaño de fuente grande para jerarquía visual
+    - Peso de fuente ligero para elegancia
+    - Margen inferior para separación del subtítulo
+*/
+.header h1 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 10px;
+}
+
+/* 
+    SUBTÍTULO DEL ENCABEZADO
+    =========================
+    - Opacidad reducida para jerarquía visual
+    - Tamaño de fuente apropiado para el subtítulo
+*/
+.header p {
+    opacity: 0.9;
+    font-size: 1.1rem;
+}
+
+/* 
+    CONTENIDO PRINCIPAL
+    ===================
+    - Padding generoso para respiración visual
+    - Contiene el formulario y la lista de tareas
+*/
+.content {
+    padding: 30px;
+}
+
+/* 
+    FORMULARIO DE NUEVA TAREA
+    ==========================
+    - Margen inferior para separación de la lista
+    - Layout flexbox para alinear input y botón horizontalmente
+    - Gap entre elementos para espaciado consistente
+*/
+.task-form {
+    margin-bottom: 30px;
+    display: flex;
+    gap: 10px;
+}
+
+/* 
+    CAMPO DE ENTRADA DE TAREA
+    ==========================
+    - Flex: 1 para que ocupe el espacio disponible
+    - Padding generoso para mejor usabilidad
+    - Bordes sutiles con transición suave
+    - Bordes redondeados para diseño moderno
+    - Efecto de focus con cambio de color y sombra
+*/
+.task-input {
+    flex: 1;
+    padding: 15px 20px;
+    border: 2px solid #e1e5e9;
+    border-radius: 50px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* 
+    ESTADO DE FOCUS DEL CAMPO DE ENTRADA
+    =====================================
+    - Cambio de color del borde al color principal
+    - Sombra sutil para indicar el estado activo
+    - Transición suave para mejor experiencia de usuario
+*/
+.task-input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* 
+    BOTÓN DE AGREGAR TAREA
+    =======================
+    - Mismo gradiente que el encabezado para consistencia visual
+    - Bordes redondeados para diseño moderno
+    - Transiciones suaves para interacciones
+    - Efectos hover y active para feedback visual
+*/
+.add-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+/* 
+    ESTADO HOVER DEL BOTÓN AGREGAR
+    ===============================
+    - Elevación sutil con translateY
+    - Sombra con color del gradiente para profundidad
+    - Transición suave para el efecto
+*/
+.add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+/* 
+    ESTADO ACTIVE DEL BOTÓN AGREGAR
+    ================================
+    - Retorna a la posición original al hacer clic
+    - Proporciona feedback táctil al usuario
+*/
+.add-btn:active {
+    transform: translateY(0);
+}
+
+/* 
+    LISTA DE TAREAS
+    ================
+    - Elimina los marcadores de lista por defecto
+    - Cada tarea se renderiza como un elemento individual
+*/
+.task-list {
+    list-style: none;
+}
+
+/* 
+    ELEMENTO INDIVIDUAL DE TAREA
+    =============================
+    - Fondo sutil para separación visual
+    - Margen inferior para espaciado entre tareas
+    - Bordes redondeados para diseño moderno
+    - Borde izquierdo de color para indicar estado
+    - Layout flexbox para alinear texto y botón
+    - Transiciones suaves para efectos hover
+*/
+.task-item {
+    background: #f8f9fa;
+    margin-bottom: 15px;
+    padding: 20px;
+    border-radius: 15px;
+    border-left: 4px solid #667eea;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* 
+    ESTADO HOVER DE ELEMENTO DE TAREA
+    ==================================
+    - Movimiento sutil hacia la derecha
+    - Sombra para efecto de elevación
+    - Transición suave para el efecto
+*/
+.task-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* 
+    ESTADO COMPLETADA DE TAREA
+    ==========================
+    - Borde izquierdo verde para indicar completado
+    - Fondo ligeramente verdoso para consistencia
+*/
+.task-item.completed {
+    border-left-color: #28a745;
+    background: #f8fff9;
+}
+
+/* 
+    TEXTO DE LA TAREA
+    ==================
+    - Tamaño de fuente apropiado para legibilidad
+    - Color oscuro para contraste
+    - Flex: 1 para ocupar el espacio disponible
+*/
+.task-text {
+    font-size: 1.1rem;
+    color: #333;
+    flex: 1;
+}
+
+/* 
+    TEXTO DE TAREA COMPLETADA
+    ==========================
+    - Tachado para indicar visualmente que está completada
+    - Color más claro para jerarquía visual
+*/
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: #6c757d;
+}
+
+/* 
+    BOTÓN DE COMPLETAR TAREA
+    =========================
+    - Color verde para indicar acción positiva
+    - Bordes redondeados para consistencia
+    - Transiciones suaves para interacciones
+    - Efectos hover para feedback visual
+*/
+.complete-btn {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+/* 
+    ESTADO HOVER DEL BOTÓN COMPLETAR
+    =================================
+    - Color más oscuro para feedback visual
+    - Escala sutil para efecto interactivo
+    - Transición suave para el efecto
+*/
+.complete-btn:hover {
+    background: #218838;
+    transform: scale(1.05);
+}
+
+/* 
+    ESTADO VACÍO (CUANDO NO HAY TAREAS)
+    ====================================
+    - Texto centrado para mejor presentación
+    - Padding generoso para respiración visual
+    - Colores sutiles para no competir con el contenido
+*/
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #6c757d;
+}
+
+/* 
+    TÍTULO DEL ESTADO VACÍO
+    ========================
+    - Tamaño de fuente apropiado para jerarquía
+    - Color más oscuro para mejor legibilidad
+    - Margen inferior para separación del párrafo
+*/
+.empty-state h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #495057;
+}
+
+/* 
+    PÁRRAFO DEL ESTADO VACÍO
+    ==========================
+    - Tamaño de fuente apropiado para el texto descriptivo
+*/
+.empty-state p {
+    font-size: 1.1rem;
+}
+
+/* 
+    DISEÑO RESPONSIVE
+    ==================
+    Media query para dispositivos móviles y tablets
+    Ajusta el layout y espaciado para pantallas pequeñas
+*/
+@media (max-width: 768px) {
+    /* 
+        Contenedor principal en móviles
+        - Márgenes reducidos para aprovechar el espacio
+        - Bordes menos redondeados para pantallas pequeñas
+    */
+    .container {
+        margin: 10px;
+        border-radius: 15px;
+    }
+    
+    /* 
+        Encabezado en móviles
+        - Padding reducido para optimizar espacio
+    */
+    .header {
+        padding: 20px;
+    }
+    
+    /* 
+        Título principal en móviles
+        - Tamaño de fuente reducido para mejor ajuste
+    */
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    /* 
+        Contenido en móviles
+        - Padding reducido para optimizar espacio
+    */
+    .content {
+        padding: 20px;
+    }
+    
+    /* 
+        Formulario en móviles
+        - Cambio a layout vertical para mejor usabilidad
+    */
+    .task-form {
+        flex-direction: column;
+    }
+    
+    /* 
+        Botón agregar en móviles
+        - Ancho completo para mejor usabilidad táctil
+    */
+    .add-btn {
+        width: 100%;
+    }
+}
+
+
